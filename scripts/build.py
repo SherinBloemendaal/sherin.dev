@@ -291,6 +291,33 @@ APPS = [
         ],
     },
     {
+        "slug": "winnow",
+        "name": "Winnow",
+        "kind": "App uninstaller",
+        "where": "macOS",
+        "lang": "Swift",
+        "repo": "SherinBloemendaal/winnow",
+        "title": "Winnow: remove an app, and what it left behind.",
+        "lead": "A small, native Mac app that removes an app together with the files it spread over your Library. "
+        "You see every part before anything moves, and everything goes to the Trash, so you can put it back.",
+        "primary": ("Source on GitHub", "https://github.com/SherinBloemendaal/winnow"),
+        "unreleased": "The first release is not published yet. The download appears here as soon as it is.",
+        "points": [
+            ("See what goes.", "For each app Winnow lists the app itself and its data, caches, logs, preferences and background items, with the size of each. Untick what you want to keep."),
+            ("Nothing is deleted.", "Everything moves to the Trash. Put a removal back from the history for as long as the Trash holds it."),
+            ("Careful matching.", "Files are matched on the app's own identifier, never on a loose name. Parts of macOS, running apps and apps you protect are refused."),
+            ("Leftovers.", "Lists what is left of apps you removed with Winnow, such as a part you chose to keep, so you can clear it later."),
+            ("Find what to remove.", "Sort by size or last use, or look at the large apps and the ones you have not opened for a long time."),
+            ("English and Dutch.", "The app follows the language of macOS."),
+        ],
+        "facts": [
+            ("Needs", "macOS 26 or later"),
+            ("Runs on", "Apple Silicon and Intel"),
+            ("Written in", "Swift and SwiftUI"),
+            ("Licence", "MIT"),
+        ],
+    },
+    {
         "slug": "webra",
         "name": "WebRA",
         "kind": "Real-time strategy in the browser",
@@ -510,7 +537,7 @@ def home() -> str:
 </section>"""
     return page(
         "Sherin Bloemendaal: apps",
-        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB Sessions, EB MCP and WebRA, with downloads and one-line installs.",
+        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB Sessions, EB MCP, Winnow and WebRA, with downloads and one-line installs.",
         "/",
         body,
     )

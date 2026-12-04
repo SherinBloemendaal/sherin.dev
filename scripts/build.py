@@ -300,8 +300,9 @@ APPS = [
         "title": "Winnow: remove an app, and what it left behind.",
         "lead": "A small, native Mac app that removes an app together with the files it spread over your Library. "
         "You see every part before anything moves, and everything goes to the Trash, so you can put it back.",
-        "primary": ("Source on GitHub", "https://github.com/SherinBloemendaal/winnow"),
-        "unreleased": "The first release is not published yet. The download appears here as soon as it is.",
+        "primary": ("Download for Mac", mac("winnow")),
+        "install": "winnow",
+        "download_note": MAC_FIRST_OPEN,
         "points": [
             ("See what goes.", "For each app Winnow lists the app itself and its data, caches, logs, preferences and background items, with the size of each. Untick what you want to keep."),
             ("Nothing is deleted.", "Everything moves to the Trash. Put a removal back from the history for as long as the Trash holds it."),
@@ -309,6 +310,11 @@ APPS = [
             ("Leftovers.", "Lists what is left of apps you removed with Winnow, such as a part you chose to keep, so you can clear it later."),
             ("Find what to remove.", "Sort by size or last use, or look at the large apps and the ones you have not opened for a long time."),
             ("English and Dutch.", "The app follows the language of macOS."),
+        ],
+        "downloads": [
+            ("Mac, Apple Silicon and Intel", "Winnow for Mac (.dmg)", mac("winnow")),
+            ("The app on its own", "Winnow.zip", release("SherinBloemendaal/winnow", "Winnow.zip")),
+            ("Checksums", "SHA256SUMS", release("SherinBloemendaal/winnow", "SHA256SUMS")),
         ],
         "facts": [
             ("Needs", "macOS 26 or later"),
@@ -343,13 +349,14 @@ APPS = [
     },
 ]
 
-INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso"]
+INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso", "winnow"]
 INSTALL_COMMANDS = {
     "tagwell": ("curl -fsSL https://sherin.dev/tagwell/install.sh | bash", None),
     "moire": ("curl -fsSL https://sherin.dev/moire/install.sh | bash", None),
     "varve": ("curl -fsSL https://sherin.dev/varve/install.sh | bash", 'powershell -c "irm https://sherin.dev/varve/install.ps1|iex"'),
     "chatkeep": ("curl -fsSL https://sherin.dev/chatkeep/install.sh | bash", 'powershell -c "irm https://sherin.dev/chatkeep/install.ps1|iex"'),
     "tresso": ("curl -fsSL https://sherin.dev/tresso/install.sh | bash", 'powershell -c "irm https://sherin.dev/tresso/install.ps1|iex"'),
+    "winnow": ("curl -fsSL https://sherin.dev/winnow/install.sh | bash", None),
 }
 # What each installer prints on a Mac, step by step (see the app's install.sh).
 INSTALL_STEPS = {
@@ -358,6 +365,7 @@ INSTALL_STEPS = {
     "varve": [("Download", "varve-macos-arm64.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Varve Community.app")],
     "chatkeep": [("Download", "chatkeep-aarch64-apple-darwin.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "~/.chatkeep/bin/chatkeep")],
     "tresso": [("Download", "tresso-macos-universal.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Tresso.app")],
+    "winnow": [("Download", "Winnow.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Winnow.app")],
 }
 INSTALL_NOTES = {
     "tagwell": 'Installs Tagwell.app for macOS 15 or later. <a href="/tagwell/">About Tagwell</a>',
@@ -365,6 +373,7 @@ INSTALL_NOTES = {
     "varve": 'macOS and Linux above, Windows below. <a href="/varve/">About Varve</a>',
     "chatkeep": 'macOS and Linux above, Windows below. <a href="/chatkeep/">About Chatkeep</a>',
     "tresso": 'The desktop app: macOS and Linux above, Windows below. <a href="/tresso/">About Tresso</a>',
+    "winnow": 'Installs Winnow.app for macOS 26 or later. <a href="/winnow/">About Winnow</a>',
 }
 
 def e(text: str) -> str:

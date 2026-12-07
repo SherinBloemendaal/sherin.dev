@@ -302,7 +302,6 @@ APPS = [
         "You see every part before anything moves, and everything goes to the Trash, so you can put it back.",
         "primary": ("Download for Mac", mac("winnow")),
         "install": "winnow",
-        "download_note": MAC_FIRST_OPEN,
         "points": [
             ("See what goes.", "For each app Winnow lists the app itself and its data, caches, logs, preferences and background items, with the size of each. Untick what you want to keep."),
             ("Nothing is deleted.", "Everything moves to the Trash. Put a removal back from the history for as long as the Trash holds it."),

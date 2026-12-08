@@ -25,12 +25,6 @@ def mac(app: str, kind: str = "mac") -> str:
     return f"/{app}/download/{kind}"
 
 
-# For a Mac app that is not signed with an Apple Developer ID: what a visitor meets after the download.
-MAC_FIRST_OPEN = (
-    "macOS asks once before it opens the app: choose Open Anyway in System Settings, Privacy & Security. "
-    "The app is not signed with an Apple Developer ID."
-)
-
 APPS = [
     {
         "slug": "tagwell",
@@ -145,7 +139,6 @@ APPS = [
         "and its chat history comes along to the new place.",
         "primary": ("Install", "#install"),
         "install": "chatkeep",
-        "download_note": MAC_FIRST_OPEN,
         "points": [
             ("Chats follow the folder.", "chatkeep mv rewrites the local references, so the history reattaches at the new path."),
             ("One command, both tools.", "List, move, copy, split, combine, export and import chats for Cursor and Claude Code alike."),

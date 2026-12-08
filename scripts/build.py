@@ -145,7 +145,6 @@ APPS = [
         "and its chat history comes along to the new place.",
         "primary": ("Install", "#install"),
         "install": "chatkeep",
-        "download_note": MAC_FIRST_OPEN,
         "points": [
             ("Chats follow the folder.", "chatkeep mv rewrites the local references, so the history reattaches at the new path."),
             ("One command, both tools.", "List, move, copy, split, combine, export and import chats for Cursor and Claude Code alike."),

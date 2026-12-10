@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seine: LAN scanner</title>
+<meta name="description" content="A small, native Mac app that finds every device on your network and tells you what it is. It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.">
+<link rel="canonical" href="https://sherin.dev/seine/">
+<meta property="og:title" content="Seine: LAN scanner">
+<meta property="og:description" content="A small, native Mac app that finds every device on your network and tells you what it is. It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.">
+<meta property="og:url" content="https://sherin.dev/seine/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=cb56541f57">
+<script src="/assets/site.js?v=1339a3792f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <p class="brand"><a href="/"><span class="accent">~/</span>sherin.dev</a><span class="crumb"><span aria-hidden="true"> / </span>seine</span></p>
+  <nav aria-label="Site">
+    <a href="/#apps">apps</a>
+    <a href="https://github.com/SherinBloemendaal/seine">source</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero app">
+  <p class="meta"><span>LAN scanner</span><span aria-hidden="true">·</span><span>macOS</span><span aria-hidden="true">·</span><span>Swift</span><span aria-hidden="true">·</span><span>MIT</span></p>
+  <h1>Seine</h1>
+  <p class="lead">A small, native Mac app that finds every device on your network and tells you what it is. It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.</p>
+  <p class="actions"><a class="button primary" href="/seine/download/mac"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download for Mac</a><a class="button" href="https://github.com/SherinBloemendaal/seine">View source</a></p>
+</section>
+
+<section class="block" id="install" aria-labelledby="install-title">
+  <h2 class="label" id="install-title"><span aria-hidden="true">## </span>install</h2>
+  <div class="panel" data-installer>
+  
+  <div class="cmd" data-command="shell"><code><span class="ps1" aria-hidden="true">$ </span><span class="text">curl -fsSL https://sherin.dev/seine/install.sh | bash</span></code><button class="copy" type="button" hidden><span>copy</span></button></div>
+  
+  <ol class="out" aria-label="What the installer prints on a Mac" data-reveal>
+    <li class="line"><span class="mark" aria-hidden="true">→</span><span class="key">download</span><span>Seine.zip</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">checksum</span><span>SHA-256 matches SHA256SUMS</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">installed</span><span>/Applications/Seine.app</span></li>
+  </ol>
+  <p class="note">Installs Seine.app for macOS 26 or later.</p>
+</div>
+</section>
+
+<section class="block" id="points" aria-labelledby="points-title">
+  <h2 class="label" id="points-title"><span aria-hidden="true">## </span>what it does</h2>
+  <ul class="points">
+    <li><strong>Every device, in seconds.</strong> Seine asks every address of your network at once and lists what answers, with its name, IP address, MAC address, manufacturer and response time.</li>
+    <li><strong>It knows what it found.</strong> A router, a Mac, a phone, a TV, a speaker, a printer or a NAS: Seine works out the kind from the name, the services a device offers and what it says about itself.</li>
+    <li><strong>It remembers.</strong> A device that is switched off stays in the list with the name you gave it. A device that was never seen before is marked as new.</li>
+    <li><strong>Look closer.</strong> Click a device to ping it, scan its ports, trace the route to it, open its web page or wake it with Wake-on-LAN.</li>
+    <li><strong>Notifications.</strong> For a new device on the network, and per device when it goes offline, comes online or changes its IP address.</li>
+    <li><strong>Stays on your Mac.</strong> What Seine finds is kept on your Mac. There is no account and nothing is measured.</li>
+    <li><strong>English and Dutch.</strong> The app follows the language of macOS.</li>
+  </ul>
+</section>
+
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+  <h2 class="label" id="downloads-title"><span aria-hidden="true">## </span>downloads</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="downloads-title">
+  <table class="files">
+    <tbody>
+      <tr><td>Mac, Apple Silicon and Intel</td><td class="end"><a class="file" href="/seine/download/mac">Seine for Mac (.dmg)</a></td></tr>
+      <tr><td>The app on its own</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/seine/releases/latest/download/Seine.zip">Seine.zip</a></td></tr>
+      <tr><td>Checksums</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/seine/releases/latest/download/SHA256SUMS">SHA256SUMS</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" id="details" aria-labelledby="details-title">
+  <h2 class="label" id="details-title"><span aria-hidden="true">## </span>facts</h2>
+  <dl class="facts">
+    <div><dt>Needs</dt><dd>macOS 26 or later</dd></div>
+    <div><dt>Runs on</dt><dd>Apple Silicon and Intel</dd></div>
+    <div><dt>Written in</dt><dd>Swift and SwiftUI</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/SherinBloemendaal/seine">github.com/SherinBloemendaal/seine</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot">
+  <a href="/">← all apps</a>
+  <span>© 2026 · no cookies, no tracking · <a href="https://github.com/SherinBloemendaal">github.com/SherinBloemendaal</a></span>
+</footer>
+</div>
+</body>
+</html>

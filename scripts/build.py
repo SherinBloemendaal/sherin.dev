@@ -315,6 +315,39 @@ APPS = [
         ],
     },
     {
+        "slug": "seine",
+        "name": "Seine",
+        "kind": "LAN scanner",
+        "where": "macOS",
+        "lang": "Swift",
+        "repo": "SherinBloemendaal/seine",
+        "title": "Seine: see every device on your network.",
+        "lead": "A small, native Mac app that finds every device on your network and tells you what it is. "
+        "It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.",
+        "primary": ("Download for Mac", mac("seine")),
+        "install": "seine",
+        "points": [
+            ("Every device, in seconds.", "Seine asks every address of your network at once and lists what answers, with its name, IP address, MAC address, manufacturer and response time."),
+            ("It knows what it found.", "A router, a Mac, a phone, a TV, a speaker, a printer or a NAS: Seine works out the kind from the name, the services a device offers and what it says about itself."),
+            ("It remembers.", "A device that is switched off stays in the list with the name you gave it. A device that was never seen before is marked as new."),
+            ("Look closer.", "Click a device to ping it, scan its ports, trace the route to it, open its web page or wake it with Wake-on-LAN."),
+            ("Notifications.", "For a new device on the network, and per device when it goes offline, comes online or changes its IP address."),
+            ("Stays on your Mac.", "What Seine finds is kept on your Mac. There is no account and nothing is measured."),
+            ("English and Dutch.", "The app follows the language of macOS."),
+        ],
+        "downloads": [
+            ("Mac, Apple Silicon and Intel", "Seine for Mac (.dmg)", mac("seine")),
+            ("The app on its own", "Seine.zip", release("SherinBloemendaal/seine", "Seine.zip")),
+            ("Checksums", "SHA256SUMS", release("SherinBloemendaal/seine", "SHA256SUMS")),
+        ],
+        "facts": [
+            ("Needs", "macOS 26 or later"),
+            ("Runs on", "Apple Silicon and Intel"),
+            ("Written in", "Swift and SwiftUI"),
+            ("Licence", "MIT"),
+        ],
+    },
+    {
         "slug": "webra",
         "name": "WebRA",
         "kind": "Real-time strategy in the browser",
@@ -340,7 +373,7 @@ APPS = [
     },
 ]
 
-INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso", "winnow"]
+INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso", "winnow", "seine"]
 INSTALL_COMMANDS = {
     "tagwell": ("curl -fsSL https://sherin.dev/tagwell/install.sh | bash", None),
     "moire": ("curl -fsSL https://sherin.dev/moire/install.sh | bash", None),
@@ -348,6 +381,7 @@ INSTALL_COMMANDS = {
     "chatkeep": ("curl -fsSL https://sherin.dev/chatkeep/install.sh | bash", 'powershell -c "irm https://sherin.dev/chatkeep/install.ps1|iex"'),
     "tresso": ("curl -fsSL https://sherin.dev/tresso/install.sh | bash", 'powershell -c "irm https://sherin.dev/tresso/install.ps1|iex"'),
     "winnow": ("curl -fsSL https://sherin.dev/winnow/install.sh | bash", None),
+    "seine": ("curl -fsSL https://sherin.dev/seine/install.sh | bash", None),
 }
 # What each installer prints on a Mac, step by step (see the app's install.sh).
 INSTALL_STEPS = {
@@ -357,6 +391,7 @@ INSTALL_STEPS = {
     "chatkeep": [("Download", "chatkeep-aarch64-apple-darwin.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "~/.chatkeep/bin/chatkeep")],
     "tresso": [("Download", "tresso-macos-universal.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Tresso.app")],
     "winnow": [("Download", "Winnow.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Winnow.app")],
+    "seine": [("Download", "Seine.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Seine.app")],
 }
 INSTALL_NOTES = {
     "tagwell": 'Installs Tagwell.app for macOS 15 or later. <a href="/tagwell/">About Tagwell</a>',
@@ -365,6 +400,7 @@ INSTALL_NOTES = {
     "chatkeep": 'macOS and Linux above, Windows below. <a href="/chatkeep/">About Chatkeep</a>',
     "tresso": 'The desktop app: macOS and Linux above, Windows below. <a href="/tresso/">About Tresso</a>',
     "winnow": 'Installs Winnow.app for macOS 26 or later. <a href="/winnow/">About Winnow</a>',
+    "seine": 'Installs Seine.app for macOS 26 or later. <a href="/seine/">About Seine</a>',
 }
 
 def e(text: str) -> str:
@@ -537,7 +573,7 @@ def home() -> str:
 </section>"""
     return page(
         "Sherin Bloemendaal: apps",
-        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB Sessions, EB MCP, Winnow and WebRA, with downloads and one-line installs.",
+        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB Sessions, EB MCP, Winnow, Seine and WebRA, with downloads and one-line installs.",
         "/",
         body,
     )

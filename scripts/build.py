@@ -39,6 +39,15 @@ APPS = [
         "It writes only the fields you change; the audio and the rest of the tag stay exactly as they were.",
         "primary": ("Download for Mac", mac("tagwell")),
         "install": "tagwell",
+        # Screens of the app itself, with invented artists and plain covers. Captured at 1240 by 780 on a
+        # screen without Retina, so they are shown at their saved size.
+        "shot_scale": 1,
+        "shots": [
+            ("editor.png", "The Tagwell window: artist folders on the left, the list of MP3 files in the middle, and the tags and cover art of the selected file on the right.",
+             "One file: its tags and cover art, with the artist folders on the left."),
+            ("bulk-edit.png", "The Tagwell window with four files selected: the tags and cover art they share on the right, with buttons to number the tracks and to use file names as titles.",
+             "Several files: set what they share once, number the tracks, or name the files after their tags."),
+        ],
         "points": [
             ("Only what you changed is written.", "MusicBrainz IDs, iTunes data, lyrics and ratings stay byte for byte, and the tag keeps its ID3 version."),
             ("Bulk edit.", "Select a hundred files and set the artist, album, year or cover art once. Number tracks or turn file names into titles in one click."),

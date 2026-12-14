@@ -169,6 +169,16 @@ APPS = [
         "and its chat history comes along to the new place.",
         "primary": ("Install", "#install"),
         "install": "chatkeep",
+        # Screens of the Mac app, with invented projects, chats and accounts.
+        "shot_scale": 1,
+        "shots": [
+            ("projects.png", "Chatkeep for Mac listing projects with their Cursor and Claude Code chats, with the chats of one project shown beside the list.",
+             "Projects: every folder with its Cursor and Claude Code chats."),
+            ("chats.png", "Chatkeep for Mac listing the chats of the Claude desktop app across three accounts, most in sync and one waiting for a decision.",
+             "Chats: the same chats in each account of the Claude desktop app."),
+            ("stats.png", "Chatkeep for Mac showing counts of projects, sessions and tokens, with a chart of sessions per month.",
+             "Stats: projects, sessions and tokens at a glance."),
+        ],
         "points": [
             ("Chats follow the folder.", "chatkeep mv rewrites the local references, so the history reattaches at the new path."),
             ("One command, both tools.", "List, move, copy, split, combine, export and import chats for Cursor and Claude Code alike."),

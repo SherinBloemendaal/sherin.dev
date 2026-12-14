@@ -113,6 +113,17 @@ APPS = [
         "environment tags, read-only connections and a plan to review before every change.",
         "primary": ("See the downloads", "#downloads"),
         "install": "varve",
+        # Screens of the app itself, with invented data (a kitchen shop in a local PostgreSQL). Captured at
+        # 1440 by 900 on a screen without Retina, so they are shown at their saved size.
+        "shot_scale": 1,
+        "shots": [
+            ("table.png", "Varve with the orders table open: the connection tree on the left, the rows in a grid and one row in the record view.",
+             "Tables: browse and edit rows, with the record view beside the grid."),
+            ("query.png", "A query tab in Varve: a SELECT statement in the editor and its fifteen result rows below.",
+             "Queries: write a statement and read the result under it."),
+            ("plan.png", "The dialog Varve shows before saving a table change: the ALTER TABLE statement and a warning about the lock it takes.",
+             "Structure: every change shows its SQL and its locks before it runs."),
+        ],
         "points": [
             ("Every engine, fully.", "Materialized views, partitions, events, system-versioned tables and Redis streams, each in its own place."),
             ("Safe around production.", "Environment tags, read-only connections, a plan before every structure change and a confirmation before destructive statements."),
@@ -615,9 +626,14 @@ def png_size(path: Path) -> tuple[int, int]:
 
 
 def shots(a: dict) -> str:
-    """The app's screenshots, from site/<slug>/shots/. They are saved at twice their shown size."""
+    """The app's screenshots, from site/<slug>/shots/.
+
+    They are saved at twice their shown size, unless the app's "shot_scale" says otherwise (1 for
+    pictures captured on a screen without Retina).
+    """
     if not a.get("shots"):
         return ""
+    scale = a.get("shot_scale", 2)
     figures = []
     for name, alt, caption in a["shots"]:
         path = SITE / a["slug"] / "shots" / name
@@ -625,7 +641,7 @@ def shots(a: dict) -> str:
         digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
         figures.append(
             f'    <figure class="shot">\n'
-            f'      <img src="/{a["slug"]}/shots/{name}?v={digest}" width="{width // 2}" height="{height // 2}" '
+            f'      <img src="/{a["slug"]}/shots/{name}?v={digest}" width="{width // scale}" height="{height // scale}" '
             f'alt="{e(alt)}" loading="lazy" decoding="async">\n'
             f"      <figcaption>{e(caption)}</figcaption>\n"
             f"    </figure>"

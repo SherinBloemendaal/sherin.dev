@@ -145,7 +145,7 @@ APPS = [
             ("Runs on", "macOS, Windows and Linux"),
             ("Linux needs", "glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36)"),
             ("Written in", "Rust, with a Vue interface"),
-            ("Licence", "Apache-2.0 for Varve Community"),
+            ("Licence", "AGPL-3.0"),
         ],
     },
     {
@@ -441,7 +441,7 @@ INSTALL_COMMANDS = {
 INSTALL_STEPS = {
     "tagwell": [("Download", "Tagwell.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Tagwell.app")],
     "moire": [("Download", "Moire.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Moire.app")],
-    "varve": [("Download", "varve-macos-arm64.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Varve Community.app")],
+    "varve": [("Download", "varve-macos-arm64.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Varve.app")],
     "chatkeep": [("Download", "chatkeep-aarch64-apple-darwin.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "~/.chatkeep/bin/chatkeep")],
     "tresso": [("Download", "tresso-macos-universal.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Tresso.app")],
     "winnow": [("Download", "Winnow.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Winnow.app")],

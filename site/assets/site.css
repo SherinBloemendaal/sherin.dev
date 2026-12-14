@@ -390,6 +390,31 @@ h1 {
   color: var(--fg);
 }
 
+/* ---------- Screenshots ---------- */
+
+.shots {
+  display: grid;
+  gap: 40px;
+  justify-items: start;
+}
+.shot {
+  max-width: 100%;
+  margin: 0;
+}
+.shot img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+.shot figcaption {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
 /* ---------- Tables ---------- */
 
 .scroll {

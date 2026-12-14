@@ -6,6 +6,7 @@ Run it after changing an app:  python3 scripts/build.py
 """
 
 import hashlib
+import struct
 from html import escape
 from pathlib import Path
 
@@ -70,6 +71,15 @@ APPS = [
         "and the exact words that changed are marked.",
         "primary": ("Download for Mac", mac("moire")),
         "install": "moire",
+        # Screens of the app itself, with invented files (a small billing project in two versions).
+        "shots": [
+            ("text.png", "Moire comparing two versions of a Swift file side by side, with the changed words marked and the change map beside the scroll bar.",
+             "Text: changed lines side by side, the changed words marked."),
+            ("folders.png", "Moire comparing two release folders, listing which files differ, which exist on one side only and which are identical.",
+             "Folders: every file compared by its contents."),
+            ("merge.png", "Moire merging two edited copies of a settings file against their common ancestor, with one conflict left to resolve.",
+             "Merge: changes that do not clash are merged, conflicts wait for your choice."),
+        ],
         "points": [
             ("Side by side or unified.", "Changed lines sit next to their new version, with the changed words marked."),
             ("Copy changes across.", "Take a change from either side; saving keeps the file's own encoding and line endings."),
@@ -554,6 +564,40 @@ def home() -> str:
     )
 
 
+def png_size(path: Path) -> tuple[int, int]:
+    # Width and height from the PNG header, so the page reserves the room before the image loads.
+    head = path.read_bytes()[:24]
+    if head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        raise ValueError(f"{path} is not a PNG")
+    return struct.unpack(">II", head[16:24])
+
+
+def shots(a: dict) -> str:
+    """The app's screenshots, from site/<slug>/shots/. They are saved at twice their shown size."""
+    if not a.get("shots"):
+        return ""
+    figures = []
+    for name, alt, caption in a["shots"]:
+        path = SITE / a["slug"] / "shots" / name
+        width, height = png_size(path)
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()[:10]
+        figures.append(
+            f'    <figure class="shot">\n'
+            f'      <img src="/{a["slug"]}/shots/{name}?v={digest}" width="{width // 2}" height="{height // 2}" '
+            f'alt="{e(alt)}" loading="lazy" decoding="async">\n'
+            f"      <figcaption>{e(caption)}</figcaption>\n"
+            f"    </figure>"
+        )
+    return f"""
+<section class="block" id="screens" aria-labelledby="screens-title">
+  {label("screens", "screens-title")}
+  <div class="shots">
+{chr(10).join(figures)}
+  </div>
+</section>
+"""
+
+
 def fact_value(value: str) -> str:
     return f'<a href="https://{e(value)}">{e(value)}</a>' if value.startswith("github.com/") else e(value)
 
@@ -621,7 +665,7 @@ def app_page(a: dict) -> str:
   <p class="lead">{e(a['lead'])}</p>{unreleased}
   <p class="actions">{"".join(actions)}</p>
 </section>
-{install}
+{install}{shots(a)}
 <section class="block" id="points" aria-labelledby="points-title">
   {label("what it does", "points-title")}
   <ul class="points">

@@ -321,6 +321,8 @@ APPS = [
             ("See what goes.", "For each app Winnow lists the app itself and its data, caches, logs, preferences and background items, with the size of each. Untick what you want to keep."),
             ("Nothing is deleted.", "Everything moves to the Trash. Put a removal back from the history for as long as the Trash holds it."),
             ("Careful matching.", "Files are matched on the app's own identifier, never on a loose name. Parts of macOS, running apps and apps you protect are refused."),
+            ("Apps that run in the background.", "An app whose background service keeps running, such as Microsoft Teams, can be removed: Winnow stops its own services right before the app moves."),
+            ("Apps that belong to the system.", "Apps put there by an installer or the App Store go to the Trash through Finder, after macOS asks for an administrator password. Winnow never sees it."),
             ("Leftovers.", "Lists what is left of apps you removed with Winnow, such as a part you chose to keep, so you can clear it later."),
             ("Find what to remove.", "Sort by size or last use, or look at the large apps and the ones you have not opened for a long time."),
             ("English and Dutch.", "The app follows the language of macOS."),

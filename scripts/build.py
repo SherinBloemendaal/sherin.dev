@@ -321,6 +321,13 @@ APPS = [
         "lead": "A small, native Mac app that finds every device on your network and tells you what it is. "
         "It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.",
         "primary": ("Download for Mac", mac("seine")),
+        # Screens of the app itself, with an invented home network.
+        "shots": [
+            ("devices.png", "The Seine window: a list of fifteen devices with their name, IP address, MAC address, manufacturer and response time.",
+             "Devices: everything on the network, with what is new marked."),
+            ("details.png", "The details of one device in a pane over the list: its addresses, model, services and open ports, with buttons to ping it and scan its ports.",
+             "Details: what a device is, and the tools to look closer."),
+        ],
         "install": "seine",
         "points": [
             ("Every device, in seconds.", "Seine asks every address of your network at once and lists what answers, with its name, IP address, MAC address, manufacturer and response time."),
@@ -340,6 +347,38 @@ APPS = [
             ("Needs", "macOS 26 or later"),
             ("Runs on", "Apple Silicon and Intel"),
             ("Written in", "Swift and SwiftUI"),
+            ("Licence", "MIT"),
+        ],
+    },
+    {
+        "slug": "wii-disc-drawer",
+        "name": "Wii Disc Drawer",
+        "kind": "Wii and GameCube games on USB",
+        "where": "Command line, macOS",
+        "lang": "Rust",
+        "repo": "SherinBloemendaal/wii-disc-drawer",
+        "title": "Wii Disc Drawer: your discs, ready for your loader.",
+        "lead": "drawer puts copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. "
+        "It converts between every format, checks each game after writing it, and never overwrites anything. The Mac app with covers follows.",
+        "primary": ("Download for Mac", release("SherinBloemendaal/wii-disc-drawer", "drawer-macos.tar.gz")),
+        "install": "wii-disc-drawer",
+        "points": [
+            ("Every format, both ways.", "ISO, WBFS, RVZ, WIA, CISO and GCZ: from any of them to any other."),
+            ("The layout your loader reads.", "Wii games go to wbfs/Title [ID6]/, split into 4 GiB parts for FAT32. GameCube games go to games/ for Nintendont."),
+            ("Checked after every write.", "Each game is read back before it counts, and work moves into place only once it passed. Stop with Ctrl-C and nothing is left behind."),
+            ("Your Wii's region.", "Set your console's region once, and a game from another region is refused unless you say otherwise."),
+            ("WBFS partitions too.", "Read, add to, format and repair a drive with a WBFS partition, or move its games to FAT32."),
+            ("Titles, covers, homebrew and cheats.", "Full titles and covers from GameTDB, apps from the Open Shop Channel, Wiiload, and cheat codes for USB Loader GX."),
+            ("For your own discs.", "Wii Disc Drawer works with copies of discs you own. It does not download games."),
+        ],
+        "downloads": [
+            ("Mac, Apple Silicon and Intel", "drawer-macos.tar.gz", release("SherinBloemendaal/wii-disc-drawer", "drawer-macos.tar.gz")),
+            ("Checksums", "SHA256SUMS", release("SherinBloemendaal/wii-disc-drawer", "SHA256SUMS")),
+        ],
+        "facts": [
+            ("Runs on", "macOS, Apple Silicon and Intel"),
+            ("Signed", "Developer ID, notarized by Apple"),
+            ("Written in", "Rust"),
             ("Licence", "MIT"),
         ],
     },
@@ -369,7 +408,7 @@ APPS = [
     },
 ]
 
-INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso", "winnow", "seine"]
+INSTALL_APPS = ["tagwell", "moire", "varve", "chatkeep", "tresso", "winnow", "seine", "wii-disc-drawer"]
 INSTALL_COMMANDS = {
     "tagwell": ("curl -fsSL https://sherin.dev/tagwell/install.sh | bash", None),
     "moire": ("curl -fsSL https://sherin.dev/moire/install.sh | bash", None),
@@ -378,6 +417,7 @@ INSTALL_COMMANDS = {
     "tresso": ("curl -fsSL https://sherin.dev/tresso/install.sh | bash", 'powershell -c "irm https://sherin.dev/tresso/install.ps1|iex"'),
     "winnow": ("curl -fsSL https://sherin.dev/winnow/install.sh | bash", None),
     "seine": ("curl -fsSL https://sherin.dev/seine/install.sh | bash", None),
+    "wii-disc-drawer": ("curl -fsSL https://sherin.dev/wii-disc-drawer/install.sh | bash", None),
 }
 # What each installer prints on a Mac, step by step (see the app's install.sh).
 INSTALL_STEPS = {
@@ -388,6 +428,7 @@ INSTALL_STEPS = {
     "tresso": [("Download", "tresso-macos-universal.app.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Tresso.app")],
     "winnow": [("Download", "Winnow.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Winnow.app")],
     "seine": [("Download", "Seine.zip"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/Applications/Seine.app")],
+    "wii-disc-drawer": [("Download", "drawer-macos.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/usr/local/bin/drawer")],
 }
 INSTALL_NOTES = {
     "tagwell": 'Installs Tagwell.app for macOS 15 or later. <a href="/tagwell/">About Tagwell</a>',
@@ -397,6 +438,7 @@ INSTALL_NOTES = {
     "tresso": 'The desktop app: macOS and Linux above, Windows below. <a href="/tresso/">About Tresso</a>',
     "winnow": 'Installs Winnow.app for macOS 26 or later. <a href="/winnow/">About Winnow</a>',
     "seine": 'Installs Seine.app for macOS 26 or later. <a href="/seine/">About Seine</a>',
+    "wii-disc-drawer": 'Installs the drawer command for macOS. <a href="/wii-disc-drawer/">About Wii Disc Drawer</a>',
 }
 
 def e(text: str) -> str:
@@ -569,7 +611,7 @@ def home() -> str:
 </section>"""
     return page(
         "Sherin Bloemendaal: apps",
-        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB MCP, Winnow, Seine and WebRA, with downloads and one-line installs.",
+        "Apps by Sherin Bloemendaal: Tagwell, Moire, Varve, Chatkeep, ShellOps, Tresso, EB MCP, Winnow, Seine, Wii Disc Drawer and WebRA, with downloads and one-line installs.",
         "/",
         body,
     )

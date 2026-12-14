@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wii Disc Drawer: Wii and GameCube games on USB</title>
+<meta name="description" content="drawer puts copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. It converts between every format, checks each game after writing it, and never overwrites anything. The Mac app with covers follows.">
+<link rel="canonical" href="https://sherin.dev/wii-disc-drawer/">
+<meta property="og:title" content="Wii Disc Drawer: Wii and GameCube games on USB">
+<meta property="og:description" content="drawer puts copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. It converts between every format, checks each game after writing it, and never overwrites anything. The Mac app with covers follows.">
+<meta property="og:url" content="https://sherin.dev/wii-disc-drawer/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=e5afca5efc">
+<script src="/assets/site.js?v=1339a3792f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <p class="brand"><a href="/"><span class="accent">~/</span>sherin.dev</a><span class="crumb"><span aria-hidden="true"> / </span>wii-disc-drawer</span></p>
+  <nav aria-label="Site">
+    <a href="/#apps">apps</a>
+    <a href="https://github.com/SherinBloemendaal/wii-disc-drawer">source</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero app">
+  <p class="meta"><span>Wii and GameCube games on USB</span><span aria-hidden="true">·</span><span>Command line, macOS</span><span aria-hidden="true">·</span><span>Rust</span><span aria-hidden="true">·</span><span>MIT</span></p>
+  <h1>Wii Disc Drawer</h1>
+  <p class="lead">drawer puts copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. It converts between every format, checks each game after writing it, and never overwrites anything. The Mac app with covers follows.</p>
+  <p class="actions"><a class="button primary" href="https://github.com/SherinBloemendaal/wii-disc-drawer/releases/latest/download/drawer-macos.tar.gz"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>Download for Mac</a><a class="button" href="https://github.com/SherinBloemendaal/wii-disc-drawer">View source</a></p>
+</section>
+
+<section class="block" id="install" aria-labelledby="install-title">
+  <h2 class="label" id="install-title"><span aria-hidden="true">## </span>install</h2>
+  <div class="panel" data-installer>
+  
+  <div class="cmd" data-command="shell"><code><span class="ps1" aria-hidden="true">$ </span><span class="text">curl -fsSL https://sherin.dev/wii-disc-drawer/install.sh | bash</span></code><button class="copy" type="button" hidden><span>copy</span></button></div>
+  
+  <ol class="out" aria-label="What the installer prints on a Mac" data-reveal>
+    <li class="line"><span class="mark" aria-hidden="true">→</span><span class="key">download</span><span>drawer-macos.tar.gz</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">checksum</span><span>SHA-256 matches SHA256SUMS</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">installed</span><span>/usr/local/bin/drawer</span></li>
+  </ol>
+  <p class="note">Installs the drawer command for macOS.</p>
+</div>
+</section>
+
+<section class="block" id="points" aria-labelledby="points-title">
+  <h2 class="label" id="points-title"><span aria-hidden="true">## </span>what it does</h2>
+  <ul class="points">
+    <li><strong>Every format, both ways.</strong> ISO, WBFS, RVZ, WIA, CISO and GCZ: from any of them to any other.</li>
+    <li><strong>The layout your loader reads.</strong> Wii games go to wbfs/Title [ID6]/, split into 4 GiB parts for FAT32. GameCube games go to games/ for Nintendont.</li>
+    <li><strong>Checked after every write.</strong> Each game is read back before it counts, and work moves into place only once it passed. Stop with Ctrl-C and nothing is left behind.</li>
+    <li><strong>Your Wii&#x27;s region.</strong> Set your console&#x27;s region once, and a game from another region is refused unless you say otherwise.</li>
+    <li><strong>WBFS partitions too.</strong> Read, add to, format and repair a drive with a WBFS partition, or move its games to FAT32.</li>
+    <li><strong>Titles, covers, homebrew and cheats.</strong> Full titles and covers from GameTDB, apps from the Open Shop Channel, Wiiload, and cheat codes for USB Loader GX.</li>
+    <li><strong>For your own discs.</strong> Wii Disc Drawer works with copies of discs you own. It does not download games.</li>
+  </ul>
+</section>
+
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+  <h2 class="label" id="downloads-title"><span aria-hidden="true">## </span>downloads</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="downloads-title">
+  <table class="files">
+    <tbody>
+      <tr><td>Mac, Apple Silicon and Intel</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/wii-disc-drawer/releases/latest/download/drawer-macos.tar.gz">drawer-macos.tar.gz</a></td></tr>
+      <tr><td>Checksums</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/wii-disc-drawer/releases/latest/download/SHA256SUMS">SHA256SUMS</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" id="details" aria-labelledby="details-title">
+  <h2 class="label" id="details-title"><span aria-hidden="true">## </span>facts</h2>
+  <dl class="facts">
+    <div><dt>Runs on</dt><dd>macOS, Apple Silicon and Intel</dd></div>
+    <div><dt>Signed</dt><dd>Developer ID, notarized by Apple</dd></div>
+    <div><dt>Written in</dt><dd>Rust</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/SherinBloemendaal/wii-disc-drawer">github.com/SherinBloemendaal/wii-disc-drawer</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot">
+  <a href="/">← all apps</a>
+  <span>© 2026 · no cookies, no tracking · <a href="https://github.com/SherinBloemendaal">github.com/SherinBloemendaal</a></span>
+</footer>
+</div>
+</body>
+</html>

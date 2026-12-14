@@ -145,7 +145,7 @@ APPS = [
             ("Runs on", "macOS, Windows and Linux"),
             ("Linux needs", "glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36)"),
             ("Written in", "Rust, with a Vue interface"),
-            ("Licence", "Apache-2.0 for Varve Community"),
+            ("Licence", "AGPL-3.0"),
         ],
     },
     {

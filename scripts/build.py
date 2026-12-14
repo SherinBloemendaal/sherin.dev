@@ -381,15 +381,16 @@ APPS = [
         "slug": "wii-disc-drawer",
         "name": "Wii Disc Drawer",
         "kind": "Wii and GameCube games on USB",
-        "where": "Command line, macOS",
-        "lang": "Rust",
+        "where": "macOS",
+        "lang": "Swift, Rust",
         "repo": "SherinBloemendaal/wii-disc-drawer",
         "title": "Wii Disc Drawer: your discs, ready for your loader.",
-        "lead": "drawer puts copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. "
-        "It converts between every format, checks each game after writing it, and never overwrites anything. The Mac app with covers follows.",
-        "primary": ("Download for Mac", release("SherinBloemendaal/wii-disc-drawer", "drawer-macos.tar.gz")),
+        "lead": "A Mac app and a command line tool that put copies of your own Wii and GameCube discs on a USB drive the way USB Loader GX, WiiFlow and Nintendont read them. "
+        "Drag a game onto your drive: it is converted, written, checked and shown with its cover. Nothing is ever overwritten.",
+        "primary": ("Download for Mac", mac("wii-disc-drawer")),
         "install": "wii-disc-drawer",
         "points": [
+            ("Your drive, with covers.", "Plug in the USB drive or SD card of your Wii and the app shows its games with their covers from GameTDB. Drop disc images on it to add them, with progress per game."),
             ("Every format, both ways.", "ISO, WBFS, RVZ, WIA, CISO and GCZ: from any of them to any other."),
             ("The layout your loader reads.", "Wii games go to wbfs/Title [ID6]/, split into 4 GiB parts for FAT32. GameCube games go to games/ for Nintendont."),
             ("Checked after every write.", "Each game is read back before it counts, and work moves into place only once it passed. Stop with Ctrl-C and nothing is left behind."),
@@ -399,13 +400,16 @@ APPS = [
             ("For your own discs.", "Wii Disc Drawer works with copies of discs you own. It does not download games."),
         ],
         "downloads": [
-            ("Mac, Apple Silicon and Intel", "drawer-macos.tar.gz", release("SherinBloemendaal/wii-disc-drawer", "drawer-macos.tar.gz")),
+            ("Mac, Apple Silicon and Intel", "Wii Disc Drawer for Mac (.dmg)", mac("wii-disc-drawer")),
+            ("The app on its own", "WiiDiscDrawer.zip", release("SherinBloemendaal/wii-disc-drawer", "WiiDiscDrawer.zip")),
+            ("Command line, Mac, Apple Silicon and Intel", "drawer-macos.tar.gz", release("SherinBloemendaal/wii-disc-drawer", "drawer-macos.tar.gz")),
             ("Checksums", "SHA256SUMS", release("SherinBloemendaal/wii-disc-drawer", "SHA256SUMS")),
         ],
         "facts": [
-            ("Runs on", "macOS, Apple Silicon and Intel"),
+            ("Needs", "macOS 26 or later for the app"),
+            ("Runs on", "Apple Silicon and Intel"),
             ("Signed", "Developer ID, notarized by Apple"),
-            ("Written in", "Rust"),
+            ("Written in", "Swift and SwiftUI, on a core in Rust"),
             ("Licence", "MIT"),
         ],
     },
@@ -465,7 +469,7 @@ INSTALL_NOTES = {
     "tresso": 'The desktop app: macOS and Linux above, Windows below. <a href="/tresso/">About Tresso</a>',
     "winnow": 'Installs Winnow.app for macOS 26 or later. <a href="/winnow/">About Winnow</a>',
     "seine": 'Installs Seine.app for macOS 26 or later. <a href="/seine/">About Seine</a>',
-    "wii-disc-drawer": 'Installs the drawer command for macOS. <a href="/wii-disc-drawer/">About Wii Disc Drawer</a>',
+    "wii-disc-drawer": 'Installs the drawer command for macOS. The app is the DMG. <a href="/wii-disc-drawer/">About Wii Disc Drawer</a>',
 }
 
 def e(text: str) -> str:

@@ -248,6 +248,17 @@ APPS = [
         "work with your administration through a local MCP server. Read only, unless you turn writing on for an account.",
         "primary": ("Download for Mac", mac("eb-mcp")),
         "notice": "An unofficial tool, not made by or affiliated with e-Boekhouden.nl.",
+        # Screens of the app itself, filled with invented companies and amounts (the app's demo entry, demo.html).
+        "shots": [
+            ("accounts.png", "The Accounts window of EB MCP with four administrations and what AI clients may do in each.",
+             "Accounts: each administration, and how far AI clients may go in it."),
+            ("akkoord.png", "The Akkoord window of EB MCP showing a booking an AI client proposed, waiting for approval.",
+             "Approval: a change an AI client proposes waits here until you approve it."),
+            ("verzoeken.png", "The request log of EB MCP listing AI tool calls and the e-Boekhouden calls one of them caused.",
+             "Request log: every AI question next to the e-Boekhouden calls it caused."),
+            ("panel.png", "The menu-bar panel of EB MCP with the accounts and the state of the server.",
+             "Menu bar: the accounts and the server at a glance."),
+        ],
         "points": [
             ("Signs in out of sight.", "You add an account once, with the password in 1Password or your system's password store. EB MCP fills e-Boekhouden's own login page in the background. Accounts with two-step verification are not supported yet."),
             ("Read only, until you say otherwise.", "Tools for relations, entries, invoices, quotes, subscriptions, products, hours, the ledger, fixed assets, VAT returns and the digital archive. Writing is off for every account until you turn it on, per account: with your approval for each change, or without. Deleting, e-mailing and anything else that cannot be undone always asks. It never files or pays a VAT return."),

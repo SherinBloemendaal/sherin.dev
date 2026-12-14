@@ -310,6 +310,13 @@ APPS = [
         "lead": "A small, native Mac app that finds every device on your network and tells you what it is. "
         "It remembers what it found, marks what is new, and lets you ping, scan and wake a device from its details.",
         "primary": ("Download for Mac", mac("seine")),
+        # Screens of the app itself, with an invented home network.
+        "shots": [
+            ("devices.png", "The Seine window: a list of fifteen devices with their name, IP address, MAC address, manufacturer and response time.",
+             "Devices: everything on the network, with what is new marked."),
+            ("details.png", "The details of one device in a pane over the list: its addresses, model, services and open ports, with buttons to ping it and scan its ports.",
+             "Details: what a device is, and the tools to look closer."),
+        ],
         "install": "seine",
         "points": [
             ("Every device, in seconds.", "Seine asks every address of your network at once and lists what answers, with its name, IP address, MAC address, manufacturer and response time."),

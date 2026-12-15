@@ -401,8 +401,17 @@ APPS = [
         "Drag a game onto your drive: it is converted, written, checked and shown with its cover. Nothing is ever overwritten.",
         "primary": ("Download for Mac", mac("wii-disc-drawer")),
         "install": "wii-disc-drawer",
+        # Screens of the Mac app with a test drive and a test source folder.
+        "shot_scale": 1,
+        "shots": [
+            ("library.png", "Wii Disc Drawer for Mac showing a drive with four Wii games as covers, and how much of the drive is used.",
+             "Library: the games on your drive, with their covers."),
+            ("source-folder.png", "Wii Disc Drawer for Mac comparing a folder on the Mac with the drive: one game is not on the drive yet and is picked to add, one is only on the drive, three are on both.",
+             "Source folder: what is missing from the drive, ready to add."),
+        ],
         "points": [
             ("Your drive, with covers.", "Plug in the USB drive or SD card of your Wii and the app shows its games with their covers from GameTDB. Drop disc images on it to add them, with progress per game."),
+            ("Your source folder.", "Choose the folder on your Mac with your disc images, and the app shows which games are not on the drive yet, in the same revision. Add them in one go."),
             ("Every format, both ways.", "ISO, WBFS, RVZ, WIA, CISO and GCZ: from any of them to any other."),
             ("The layout your loader reads.", "Wii games go to wbfs/Title [ID6]/, split into 4 GiB parts for FAT32. GameCube games go to games/ for Nintendont."),
             ("Checked after every write.", "Each game is read back before it counts, and work moves into place only once it passed. Stop with Ctrl-C and nothing is left behind."),

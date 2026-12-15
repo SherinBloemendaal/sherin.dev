@@ -51,10 +51,25 @@
 </div>
 </section>
 
+<section class="block" id="screens" aria-labelledby="screens-title">
+  <h2 class="label" id="screens-title"><span aria-hidden="true">## </span>screens</h2>
+  <div class="shots">
+    <figure class="shot">
+      <img src="/wii-disc-drawer/shots/library.png?v=655ccdd385" width="1181" height="761" alt="Wii Disc Drawer for Mac showing a drive with four Wii games as covers, and how much of the drive is used." loading="lazy" decoding="async">
+      <figcaption>Library: the games on your drive, with their covers.</figcaption>
+    </figure>
+    <figure class="shot">
+      <img src="/wii-disc-drawer/shots/source-folder.png?v=4c67156338" width="1181" height="761" alt="Wii Disc Drawer for Mac comparing a folder on the Mac with the drive: one game is not on the drive yet and is picked to add, one is only on the drive, three are on both." loading="lazy" decoding="async">
+      <figcaption>Source folder: what is missing from the drive, ready to add.</figcaption>
+    </figure>
+  </div>
+</section>
+
 <section class="block" id="points" aria-labelledby="points-title">
   <h2 class="label" id="points-title"><span aria-hidden="true">## </span>what it does</h2>
   <ul class="points">
     <li><strong>Your drive, with covers.</strong> Plug in the USB drive or SD card of your Wii and the app shows its games with their covers from GameTDB. Drop disc images on it to add them, with progress per game.</li>
+    <li><strong>Your source folder.</strong> Choose the folder on your Mac with your disc images, and the app shows which games are not on the drive yet, in the same revision. Add them in one go.</li>
     <li><strong>Every format, both ways.</strong> ISO, WBFS, RVZ, WIA, CISO and GCZ: from any of them to any other.</li>
     <li><strong>The layout your loader reads.</strong> Wii games go to wbfs/Title [ID6]/, split into 4 GiB parts for FAT32. GameCube games go to games/ for Nintendont.</li>
     <li><strong>Checked after every write.</strong> Each game is read back before it counts, and work moves into place only once it passed. Stop with Ctrl-C and nothing is left behind.</li>

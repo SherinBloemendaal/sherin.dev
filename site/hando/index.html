@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>hando: One address for all your MCP servers</title>
+<meta name="description" content="An open source MCP proxy. Add your MCP servers once; Claude Code, Cursor and every other app that speaks MCP get all their tools at one address, and hando signs in for them.">
+<link rel="canonical" href="https://sherin.dev/hando/">
+<meta property="og:title" content="hando: One address for all your MCP servers">
+<meta property="og:description" content="An open source MCP proxy. Add your MCP servers once; Claude Code, Cursor and every other app that speaks MCP get all their tools at one address, and hando signs in for them.">
+<meta property="og:url" content="https://sherin.dev/hando/">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#fbfbf9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ibm-plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=e5afca5efc">
+<script src="/assets/site.js?v=1339a3792f" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="top">
+  <p class="brand"><a href="/"><span class="accent">~/</span>sherin.dev</a><span class="crumb"><span aria-hidden="true"> / </span>hando</span></p>
+  <nav aria-label="Site">
+    <a href="/#apps">apps</a>
+    <a href="https://github.com/SherinBloemendaal/hando">source</a>
+  </nav>
+</header>
+<main id="main">
+<section class="hero app">
+  <p class="meta"><span>One address for all your MCP servers</span><span aria-hidden="true">·</span><span>Command line, server</span><span aria-hidden="true">·</span><span>Rust</span><span aria-hidden="true">·</span><span>MIT</span></p>
+  <h1>hando</h1>
+  <p class="lead">An open source MCP proxy. Add your MCP servers once; Claude Code, Cursor and every other app that speaks MCP get all their tools at one address, and hando signs in for them.</p>
+  <p class="actions"><a class="button primary" href="#install">Install</a><a class="button" href="https://github.com/SherinBloemendaal/hando">View source</a></p>
+</section>
+
+<section class="block" id="install" aria-labelledby="install-title">
+  <h2 class="label" id="install-title"><span aria-hidden="true">## </span>install</h2>
+  <div class="panel" data-installer>
+  
+  <div class="cmd" data-command="shell"><code><span class="ps1" aria-hidden="true">$ </span><span class="text">curl -fsSL https://sherin.dev/hando/install.sh | bash</span></code><button class="copy" type="button" hidden><span>copy</span></button></div>
+  
+  <ol class="out" aria-label="What the installer prints on a Mac" data-reveal>
+    <li class="line"><span class="mark" aria-hidden="true">→</span><span class="key">download</span><span>hando-aarch64-apple-darwin.tar.gz</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">checksum</span><span>SHA-256 matches SHA256SUMS</span></li>
+    <li class="line"><span class="mark" aria-hidden="true">✓</span><span class="key">installed</span><span>~/.hando/bin/hando</span></li>
+  </ol>
+  <p class="note">For macOS and Linux.</p>
+</div>
+</section>
+
+<section class="block" id="points" aria-labelledby="points-title">
+  <h2 class="label" id="points-title"><span aria-hidden="true">## </span>what it does</h2>
+  <ul class="points">
+    <li><strong>One address, every tool.</strong> Each MCP server is added once. Every app that has the address gets all of their tools.</li>
+    <li><strong>hando signs in, not each app.</strong> In the browser, or with a key you give it. Sign-ins are renewed by themselves and kept in the Keychain on a Mac.</li>
+    <li><strong>You choose what is handed on.</strong> Switch a whole server off, or only the tools you do not want an AI to use.</li>
+    <li><strong>Your AI can set it up.</strong> Turn management on and say: put my MCP servers in hando, each one once. It can add and change, never remove, and no secret passes through it.</li>
+    <li><strong>A log of every call.</strong> Which app used which tool, when, and whether it worked. Never what a tool was given or what it answered.</li>
+    <li><strong>On a server of your own.</strong> Run it once in Docker for your laptop, your phone and your agents in the cloud: HTTPS, a key for each app, and web pages behind a password.</li>
+  </ul>
+</section>
+
+<section class="block" id="downloads" aria-labelledby="downloads-title">
+  <h2 class="label" id="downloads-title"><span aria-hidden="true">## </span>downloads</h2>
+  <div class="scroll" tabindex="0" role="region" aria-labelledby="downloads-title">
+  <table class="files">
+    <tbody>
+      <tr><td>Mac, Apple Silicon</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/hando/releases/latest/download/hando-aarch64-apple-darwin.tar.gz">hando-aarch64-apple-darwin.tar.gz</a></td></tr>
+      <tr><td>Mac, Intel</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/hando/releases/latest/download/hando-x86_64-apple-darwin.tar.gz">hando-x86_64-apple-darwin.tar.gz</a></td></tr>
+      <tr><td>Linux x64</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/hando/releases/latest/download/hando-x86_64-unknown-linux-gnu.tar.gz">hando-x86_64-unknown-linux-gnu.tar.gz</a></td></tr>
+      <tr><td>Linux arm64</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/hando/releases/latest/download/hando-aarch64-unknown-linux-gnu.tar.gz">hando-aarch64-unknown-linux-gnu.tar.gz</a></td></tr>
+      <tr><td>Checksums</td><td class="end"><a class="file" href="https://github.com/SherinBloemendaal/hando/releases/latest/download/SHA256SUMS">SHA256SUMS</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section class="block" id="details" aria-labelledby="details-title">
+  <h2 class="label" id="details-title"><span aria-hidden="true">## </span>facts</h2>
+  <dl class="facts">
+    <div><dt>Runs on</dt><dd>macOS and Linux, or in Docker</dd></div>
+    <div><dt>Works with</dt><dd>Claude Code, Cursor and other MCP clients</dd></div>
+    <div><dt>Written in</dt><dd>Rust</dd></div>
+    <div><dt>Licence</dt><dd>MIT</dd></div>
+    <div><dt>Source</dt><dd><a href="https://github.com/SherinBloemendaal/hando">github.com/SherinBloemendaal/hando</a></dd></div>
+  </dl>
+</section>
+</main>
+<footer class="foot">
+  <a href="/">← all apps</a>
+  <span>© 2026 · no cookies, no tracking · <a href="https://github.com/SherinBloemendaal">github.com/SherinBloemendaal</a></span>
+</footer>
+</div>
+</body>
+</html>

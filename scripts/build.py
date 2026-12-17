@@ -355,7 +355,7 @@ APPS = [
         "You see every part before anything moves, and everything goes to the Trash, so you can put it back.",
         "primary": ("Download for Mac", mac("winnow")),
         "install": "winnow",
-        # Screens of the app on a real Mac, made with Winnow 0.2.2.
+        # Screens of the app on a real Mac, made with Winnow 0.2.5.
         "shots": [
             ("overview.png", "Winnow listing the installed apps by size, with when each was last used, the sidebar with its lists and the disk, and the drop zone.",
              "All your apps by size, with when you last used them."),

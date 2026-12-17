@@ -62,7 +62,7 @@ APPS = [
             ("Checksums", "SHA256SUMS", release("SherinBloemendaal/tagwell", "SHA256SUMS")),
         ],
         "facts": [
-            ("Needs", "macOS 15 or later"),
+            ("Needs", "macOS 26 or later"),
             ("Runs on", "Apple Silicon and Intel"),
             ("Written in", "Swift and SwiftUI"),
             ("Licence", "MIT"),
@@ -103,7 +103,7 @@ APPS = [
             ("Checksums", "SHA256SUMS", release("SherinBloemendaal/moire", "SHA256SUMS")),
         ],
         "facts": [
-            ("Needs", "macOS 15 or later"),
+            ("Needs", "macOS 26 or later"),
             ("Runs on", "Apple Silicon and Intel"),
             ("Written in", "Swift and SwiftUI"),
             ("Licence", "MIT"),
@@ -196,6 +196,7 @@ APPS = [
         ],
         "facts": [
             ("Runs on", "macOS, Linux and Windows"),
+            ("Needs", "macOS 26 or later for the Mac app"),
             ("Works with", "Cursor and Claude Code"),
             ("Written in", "Rust"),
             ("Licence", "MIT"),
@@ -519,8 +520,8 @@ INSTALL_STEPS = {
     "wii-disc-drawer": [("Download", "drawer-macos.tar.gz"), ("Checksum", "SHA-256 matches SHA256SUMS"), ("Installed", "/usr/local/bin/drawer")],
 }
 INSTALL_NOTES = {
-    "tagwell": 'Installs Tagwell.app for macOS 15 or later. <a href="/tagwell/">About Tagwell</a>',
-    "moire": 'Installs Moire.app for macOS 15 or later. <a href="/moire/">About Moire</a>',
+    "tagwell": 'Installs Tagwell.app for macOS 26 or later. <a href="/tagwell/">About Tagwell</a>',
+    "moire": 'Installs Moire.app for macOS 26 or later. <a href="/moire/">About Moire</a>',
     "varve": 'macOS and Linux above, Windows below. <a href="/varve/">About Varve</a>',
     "chatkeep": 'macOS and Linux above, Windows below. <a href="/chatkeep/">About Chatkeep</a>',
     "hando": 'For macOS and Linux. <a href="/hando/">About hando</a>',

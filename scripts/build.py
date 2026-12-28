@@ -271,15 +271,15 @@ APPS = [
         "slug": "eb-mcp",
         "name": "EB MCP",
         "kind": "e-Boekhouden for AI clients",
-        "where": "macOS, Windows",
-        "lang": "Rust, TypeScript",
+        "where": "macOS",
+        "lang": "Swift, Rust",
         "title": "EB MCP: your bookkeeping, readable for AI.",
         "repo": "SherinBloemendaal/eboekhouden-mcp",
         "lead": "A menu-bar app that signs in to the Dutch bookkeeping app e-Boekhouden.nl and lets Claude, Cursor and other AI clients "
         "work with your administration through a local MCP server. Read only, unless you turn writing on for an account.",
         "primary": ("Download for Mac", mac("eb-mcp")),
         "notice": "An unofficial tool, not made by or affiliated with e-Boekhouden.nl.",
-        # Screens of the app itself, filled with invented companies and amounts (the app's demo entry, demo.html).
+        # Screens of the app itself, filled with invented companies and amounts (the app's demo).
         "shots": [
             ("accounts.png", "The Accounts window of EB MCP with four administrations and what AI clients may do in each.",
              "Accounts: each administration, and how far AI clients may go in it."),
@@ -298,14 +298,15 @@ APPS = [
             ("One click to connect.", "Writes the entry into Claude's or Cursor's config after you saw exactly what changes, with a backup first."),
         ],
         "facts": [
-            ("Runs on", "macOS (menu bar) and Windows (system tray)"),
+            ("Runs on", "macOS (menu bar)"),
+            ("Windows", "The Windows app has stopped. Version 0.14.2 is the last."),
             ("Works with", "e-Boekhouden.nl, Claude, Cursor and other MCP clients"),
-            ("Written in", "Rust (Tauri) and TypeScript"),
+            ("Written in", "Swift and Rust"),
         ],
         "downloads": [
             ("Mac, Apple Silicon and Intel", "EB MCP for Mac (.dmg)", mac("eb-mcp")),
-            ("Windows installer", "eb-mcp-windows-x64-setup.exe", release("SherinBloemendaal/eboekhouden-mcp", "eb-mcp-windows-x64-setup.exe")),
-            ("Windows, for administrators", "eb-mcp-windows-x64.msi", release("SherinBloemendaal/eboekhouden-mcp", "eb-mcp-windows-x64.msi")),
+            # Stopped at 0.14.2, so the link names that release: the newest has no Windows files.
+            ("Windows, the last version", "EB MCP 0.14.2 for Windows", "https://github.com/SherinBloemendaal/eboekhouden-mcp/releases/tag/v0.14.2"),
             ("Checksums", "SHA256SUMS", release("SherinBloemendaal/eboekhouden-mcp", "SHA256SUMS")),
         ],
     },

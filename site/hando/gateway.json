@@ -1,0 +1,13 @@
+{
+  "client_id": "https://sherin.dev/hando/gateway.json",
+  "client_name": "Hando",
+  "redirect_uris": [
+    "https://spb-gateway-1.tail5b16b5.ts.net:8443/signin/callback"
+  ],
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "token_endpoint_auth_method": "none",
+  "logo_uri": "https://sherin.dev/hando/icon-v1.png"
+}
